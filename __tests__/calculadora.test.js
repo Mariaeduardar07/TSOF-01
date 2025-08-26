@@ -1,4 +1,4 @@
-import { somar, subtrair } from "../src/calculadora.js";
+import { somar, subtrair, multiplicar, dividir } from "../src/calculadora.js";
 
 describe("Calculadora", () => {
     test("Deve somar dois números corretamente", () => {
@@ -26,5 +26,40 @@ describe("Calculadora", () => {
     
         //Assert (Verificar)
         expect(resultado).toBe(10);
+    })
+
+    // Multiplicar
+    test("Deve multiplicar dois números corretamente", () => {
+        // AAA
+        // Arrange (Preparar)
+        const a = 3;
+        const b = 5;
+    
+        //Act (Executar)
+        const resultado = multiplicar(a, b);
+    
+        //Assert (Verificar)
+        expect(resultado).toBe(15);
+    })
+
+    // Dividir
+    test("Deve lançar erro ao dividir por zero", () => {
+        // AAA
+        // Arrange (Preparar)
+        const a = 50;
+        const b = 2;
+    
+        //Act (Executar)
+        const resultado = dividir(a, b);
+    
+        //Assert (Verificar)
+        expect(resultado).toBe(25);
+    })
+
+    // Dividir
+    test("Deve lançar erro ao dividir por zero", () => {
+        expect(() => {
+            dividir(50, 0);
+        }).toThrow("Não é possível dividir por zero");
     })
 })
